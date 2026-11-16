@@ -8,10 +8,8 @@ loop{
 println!("{}",sentence);
 input.clear();
 io::stdin().read_line(&mut input);
-input.pop();
-
 count+=1;
-if input=="e"{
+if input.trim()=="e"{
 break;
 }
 }
