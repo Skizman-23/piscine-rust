@@ -1,19 +1,19 @@
 use std::io;
-
-fn main()->io::Result<()>{
+fn main(){
 let sentence="I am the beginning of the end, and the end of time and space. I am essential to creation, and I surround every place. What am I?";
 let mut count=0;
-let input=String::from("");
+let mut input=String::from("");
 
 loop{
 println!("{}",sentence);
-io::stdout.flush()?;
-io::stdin.read_lines(&mut input)?;
+input.clear();
+io::stdin().read_line(&mut input);
+input.pop();
+
 count+=1;
 if input=="e"{
 break;
 }
 }
 println!("Number of trials: {}", count);
-    Ok(())
 }
