@@ -9,7 +9,7 @@ println!("{}",sentence);
 input.clear();
 io::stdin().read_line(&mut input);
 count+=1;
-if input.trim()=="e"{
+if input.trim()=="The letter e"{
 break;
 }
 }
