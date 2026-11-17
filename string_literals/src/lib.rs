@@ -26,9 +26,9 @@ v.split_at(index)
 }
 
 pub fn find(v: &str, pat: char) -> usize {
-for ch in v.chars(){
+for (i,ch) in v.chars().enumerate(){
     if ch==pat{
-    return 1;
+    return i;
     }
 }
 0
