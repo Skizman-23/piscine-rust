@@ -1,3 +1,4 @@
+use std::f64::consts::PI;
 #[derive(Debug, Clone, Copy)]
 pub struct Circle {
 	pub center :Point,
@@ -15,7 +16,7 @@ impl Circle {
         self.radius*2.0
     }
     pub fn area(&self)->f64{
-        (self.radius*self.radius)*3.14
+        (self.radius*self.radius)*PI
     }
     pub fn intersect(&self,other:Circle)->bool{
         self.center.distance(other.center)<=(self.radius+other.radius)
