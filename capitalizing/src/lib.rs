@@ -15,7 +15,7 @@ pub fn title_case(input: &str) -> String {
     let  mut i=0;
     let charf:Vec<char>=input.chars().collect();
     while i<charf.len(){
-        if i==0||charf[i-1]==' '{
+        if i==0||charf[i-1]==' '||charf[i-1].is_whitespace(){
             result.push(charf[i].to_ascii_uppercase());
         }else{
             result.push(charf[i]);
