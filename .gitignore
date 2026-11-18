@@ -1,0 +1,7 @@
+# Rust build artifacts (all folders)
+**/target/
+
+**/Cargo.lock
+
+# Rust Analyzer / Flycheck
+**/flycheck/
