@@ -1,3 +1,5 @@
+use rand::Rng;
+
 #[derive(Debug,PartialEq,Eq)]
 pub enum Suit {
   Heart, Diamond, Spade , Club,
@@ -10,7 +12,7 @@ Ace, King, Queen , Jack,Number(u8),
 
 impl Suit {
     pub fn random() -> Suit {
-      let value=rand::random_range(1..=4);
+      let value = rand::thread_rng().gen_range(1..=4);
       Suit::translate(value)
     }
 
@@ -26,7 +28,7 @@ impl Suit {
 
 impl Rank {
     pub fn random() -> Rank {
-      let value=rand::random_range(1..=13);
+      let value = rand::thread_rng().gen_range(1..=13);
       Rank::translate(value)
     }
 
