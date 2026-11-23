@@ -1,19 +1,8 @@
-pub enum Security{
-Unknown,
-Message,
-Warning,
-NotFound,
-UnexpectedUrl,
-}
-
 pub fn fetch_data(server: Result<&str, &str>, security_level: Security) -> String {
    match security_level{
-    Security::Unknown=>{
-        match server{
-        Ok(value)=>value.to_string(),
-        Err(err)=>err.unwrap(),
-        }
-    }
+    Security::Unknown=>
+        server.unwrap().to_string(),
+    
 
     Security::Message=>{
         match server{
