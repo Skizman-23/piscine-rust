@@ -11,7 +11,7 @@ pub fn fetch_data(server: Result<&str, &str>, security_level: Security) -> Strin
     Security::Unknown=>{
         match server{
         Ok(value)=>value.to_string(),
-        Err(_)=>panic!(),
+        Err(err)=>err.unwrap(),
         }
     }
 
