@@ -1,8 +1,7 @@
 mod err;
 
-pub use err::{ParseErr, ReadErr};
+use err::{ParseErr, ReadErr};
 use std::{error::Error, fs};
-
 #[derive(Debug, Eq, PartialEq)]
 pub struct Task {
     pub id: u32,
