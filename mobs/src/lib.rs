@@ -1,7 +1,8 @@
 pub mod boss;
-pub mod members;
+pub mod mobs;
+
 use boss::Boss;
-use members::{Member, Role};
+use mobs::members::{Member, Role};
 use std::collections::{HashMap, HashSet};
 #[derive(Debug, Clone, PartialEq)]
 pub struct Mob {
