@@ -1,3 +1,19 @@
+pub fn expected_variable(word: &str, expected: &str) -> Option<String> {
+    if expected.is_empty() {
+        return None;
+    }
+    let e = expected.to_lowercase();
+    let dist = edit_distance(&word.to_lowercase(), &e);
+    let len = e.len();
+    let pct = ((len - dist) as f64 / e.len() as f64) * 100.0;
+
+    if pct > 50.0 {
+        Some(format!("{}%", pct.round() as usize))
+    } else {
+        None
+    }
+}
+
 pub fn edit_distance(source: &str, target: &str) -> usize {
     if source.is_empty() {
         return target.len();
@@ -14,18 +30,3 @@ pub fn edit_distance(source: &str, target: &str) -> usize {
     1 + insert.min(delet).min(replace)
 }
 
-pub fn expected_variable(word: &str, expected: &str) -> Option<String> {
-    if expected.is_empty() {
-        return None;
-    }
-    let e = expected.to_lowercase();
-    let dist = edit_distance(&word.to_lowercase(), &e);
-    let len = e.len();
-    let pct = ((len - dist) as f64 / e.len() as f64) * 100.0;
-
-    if pct > 50.0 {
-        Some(format!("{}%", pct.round() as usize))
-    } else {
-        None
-    }
-}
