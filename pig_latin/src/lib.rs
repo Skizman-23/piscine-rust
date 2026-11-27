@@ -1,24 +1,16 @@
 pub fn pig_latin(text: &str) -> String {
-    let valoues = "aeuioAEUIO";
-    let sentnce = text.to_string();
-    let charf: Vec<char> = text.chars().collect();
-    let mut i = 0;
-    let mut result = String::from("");
-
-    while i < charf.len() {
-        if valoues.contains(charf[i]) {
-            if i == 0 {
-                result.push_str(&format!("{}ay", sentnce));
-                return result;
-            } else {
-                let rest: String = charf[i..].iter().collect();
-                let start: String = charf[..i].iter().collect();
-                result.push_str(&format!("{}{}ay", rest, start));
-                return result;
+    let vowels = "aeiouAEIOU";
+    let chars: Vec<char> = text.chars().collect();
+    for i in 0..chars.len() {
+        if vowels.contains(chars[i]) {
+            if i > 0 && chars[i] == 'u' && (chars[i - 1] == 'q' || chars[i - 1] == 'Q') {
+                continue;
             }
+            let rest: String = chars[i..].iter().collect();
+            let start: String = chars[..i].iter().collect();
+            return format!("{}{}ay", rest, start);
         }
-        i += 1;
     }
 
-    sentnce
+    text.to_string()
 }
