@@ -17,26 +17,26 @@ impl GameSession {
     }
 
     pub fn read_winner(&self) -> Option<&(String, u32)> {
-      let winner=self.nb_games/2+1;
-      if self.p1.1>=winner{
-        Some(&self.p1)
-      }else if self.p2.1>=winner{
-        Some(&self.p2)
-      }else{
-        None
-      }
+        if self.p1.1 > self.p2.1 {
+            Some(&self.p1)
+        } else if self.p2.1 > self.p1.1 {
+            Some(&self.p2)
+        } else {
+            None
+        }
     }
 
-    pub fn update_score(&mut self, user_name: &str) {
-      if self.read_winner().is_some() {
+pub fn update_score(&mut self, user_name: &str) {
+    let count = self.nb_games / 2 + 1;
+    if self.p1.1 >= count || self.p2.1 >= count {
         return;
     }
-      if self.p1.0==user_name{
-        self.p1.1+=1
-      }else if self.p2.0==user_name{
-        self.p2.1+=1
-      }
+    if self.p1.0 == user_name {
+        self.p1.1 += 1;
+    } else if self.p2.0 == user_name {
+        self.p2.1 += 1;
     }
+}
 
     pub fn delete(self) -> String {
       format!("game deleted: id -> {}",self.id)
