@@ -1,11 +1,12 @@
-use std::ops::{Add, Sub, Mul, Div};
+use std::ops::{Add, Div, Mul, Sub};
 
 pub trait Scalar:
-    Add<Output = Self> +
-    Sub<Output = Self> +
-    Mul<Output = Self> +
-    Div<Output = Self> +
-    Sized
+    Copy
+    + Add<Output = Self>
+    + Sub<Output = Self>
+    + Mul<Output = Self>
+    + Div<Output = Self>
+    + Sized
 {
     type Item;
 
@@ -13,7 +14,10 @@ pub trait Scalar:
     fn one() -> Self::Item;
 }
 
-impl<T> Scalar for T where T: Add<Output = T>+ Sub<Output = T>+ Mul<Output = T>+ Div<Output = T>+ From<u8>{
+impl<T> Scalar for T
+where
+    T: Copy + Add<Output = T> + Sub<Output = T> + Mul<Output = T> + Div<Output = T> + From<u8>,
+{
     type Item = T;
 
     fn zero() -> Self::Item {
