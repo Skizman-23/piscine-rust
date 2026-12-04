@@ -16,7 +16,7 @@ impl<T: Scalar> Add for Vector<T> {
     }
 }
 
-impl<T: Scalar<Item = T> + Copy> Vector<T> {
+impl<T: Scalar<Item = T>> Vector<T> {
     pub fn dot(self, rhs: Self) -> Option<T> {
         if self.0.len() != rhs.0.len() {
             return None;
@@ -25,7 +25,7 @@ impl<T: Scalar<Item = T> + Copy> Vector<T> {
         let mut result = T::zero();
 
         for i in 0..self.0.len() {
-            result = result + self.0[i].clone() * rhs.0[i].clone();
+            result = result + self.0[i] * rhs.0[i];
         }
 
         Some(result)
