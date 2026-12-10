@@ -1,15 +1,17 @@
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Debug, PartialEq)]
 pub struct Collatz {
     pub v: u64,
 }
 
 impl Iterator for Collatz {
-    type Item = u64;
+    type Item = Collatz;
 
     fn next(&mut self) -> Option<Self::Item> {
         if self.v <= 1 {
             return None;
         }
+
+        let current = *self;
 
         self.v = if self.v % 2 == 0 {
             self.v / 2
@@ -17,7 +19,7 @@ impl Iterator for Collatz {
             self.v * 3 + 1
         };
 
-        Some(self.v)
+        Some(current)
     }
 }
 
