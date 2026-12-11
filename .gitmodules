@@ -1,9 +1,9 @@
 [submodule "RAID/drawing"]
 	path = RAID/drawing
-	url = https://github.com/KaoutarHammaoui/drawing.git
+	url = https://learn.zone01oujda.ma/git/khammaou/drawing
 [submodule "RAID/chaikin"]
 	path = RAID/chaikin
-	url = https://github.com/DissonantVoid/z01-rust-raid2.git
+	url = https://learn.zone01oujda.ma/git/mbelhouss/chaikin
 [submodule "RAID/road_intersection"]
 	path = RAID/road_intersection
-	url = https://github.com/Skizman-23/road_intersection.git
+	url = https://learn.zone01oujda.ma/git/halhyane/road_intersection
